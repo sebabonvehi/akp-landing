@@ -234,7 +234,7 @@
   }
 
   .bento {
-    @apply grid gap-4 sm:grid-cols-2 md:auto-rows-fr md:grid-cols-3;
+    @apply grid gap-4 sm:grid-cols-2 md:grid-cols-3;
   }
 
   .bento-tile {
@@ -246,7 +246,9 @@
   }
 
   .bento-image {
-    @apply size-full object-cover;
+    /* Absolute so the photo's intrinsic size never drives the grid rows: square tiles set
+       the row height and the large tile spans exactly two of them. */
+    @apply absolute inset-0 size-full object-cover;
   }
 
   .bento-caption {
