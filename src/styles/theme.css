@@ -25,6 +25,15 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 98%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 /* Tokens mapped from DESIGN.md: front-matter (Material names) plus prose values. */
 @theme {
   --color-background: #b9d9eb;
@@ -97,7 +106,8 @@
   --color-scan: #298fc2;
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1da851;
-  --color-on-whatsapp: #ffffff;
+  /* White on #25d366 fails WCAG AA; navy passes (8:1). */
+  --color-on-whatsapp: #00263a;
   --color-pearl: #e7e7e5;
   --color-pearl-dim: #d9d9d6;
   --color-pearl-deep: #cbcbc7;
@@ -178,4 +188,39 @@
 
   --shadow-level-2: 0 8px 24px rgb(0 38 58 / 0.15);
   --shadow-focus-gold: 0 0 8px rgb(0 38 58 / 0.25);
+
+  /* Propuesta C: rounded, navy + light gray, Plus Jakarta Sans display. */
+  --font-display:
+    'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #00263a;
+  --color-on-navy: #e6eef2;
+  --color-navy-row: #0a3a55;
+  --color-sky: #b9d9eb;
+  --color-card: #e7e7e5;
+  --color-field: #f4f4f2;
+  --color-accent: #0085ca;
+  --color-marker: #7fc0e6;
+  --color-marker-whatsapp: #25d366;
+
+  --radius-badge: 0.875rem;
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
+
+  --text-hero: 56px;
+  --text-hero--line-height: 60px;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 800;
+  --text-hero-mobile: 36px;
+  --text-hero-mobile--line-height: 40px;
+  --text-hero-mobile--letter-spacing: -0.03em;
+  --text-hero-mobile--font-weight: 800;
+  --text-display-md: 40px;
+  --text-display-md--line-height: 46px;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-md--font-weight: 800;
+  --text-display-md-mobile: 30px;
+  --text-display-md-mobile--line-height: 36px;
+  --text-display-md-mobile--letter-spacing: -0.02em;
+  --text-display-md-mobile--font-weight: 800;
 }

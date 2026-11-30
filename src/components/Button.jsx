@@ -1,13 +1,12 @@
 import { Icon } from './Icon.jsx';
 
 const VARIANT_CLASS = {
-  primary: 'btn-primary',
-  secondary: 'btn-secondary',
-  ghost: 'btn-ghost',
+  navy: 'btn-navy',
+  whatsapp: 'btn-whatsapp',
 };
 
 export function Button({
-  variant = 'primary',
+  variant = 'navy',
   icon = null,
   href = null,
   type = 'button',

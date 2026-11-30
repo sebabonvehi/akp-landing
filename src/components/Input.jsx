@@ -23,7 +23,7 @@ export function Input({
           required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={getDescribedBy(id, { hint, error })}
-          className={`input-field ${icon ? 'pl-10' : ''}`}
+          className={`input-field ${icon ? 'pl-12' : ''}`}
           {...props}
         />
       </div>

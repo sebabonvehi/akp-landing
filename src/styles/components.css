@@ -7,44 +7,8 @@
     @apply w-full py-space-xl md:py-16;
   }
 
-  .section-title {
-    @apply font-serif text-headline-md text-on-surface md:text-headline-lg;
-  }
-
-  .section-title::after {
-    @apply mt-3 block h-0.5 w-12 rounded bg-primary-container content-[""];
-  }
-
-  .text-center .section-title::after {
-    @apply mx-auto;
-  }
-
   .eyebrow {
     @apply block font-label text-label-sm text-gold uppercase;
-  }
-
-  .btn,
-  .btn-primary,
-  .btn-secondary,
-  .btn-ghost {
-    @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded px-6 font-label text-label-md font-semibold whitespace-nowrap uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-70;
-  }
-
-  .btn-primary {
-    @apply bg-gold text-canvas hover:bg-champagne hover:shadow-focus-gold active:bg-bronze;
-  }
-
-  .btn-secondary {
-    @apply border border-gold/40 bg-pearl-dim text-champagne hover:bg-pearl-deep;
-  }
-
-  .btn-ghost {
-    @apply bg-transparent text-champagne/80 hover:bg-gold/20;
-  }
-
-  .input-field {
-    @apply w-full rounded border border-bronze/35 bg-pearl-dim px-3 py-2 font-sans text-body-md text-on-surface transition-colors placeholder:text-on-surface-variant/60;
-    @apply focus:border-gold focus:shadow-focus-gold focus:outline-none aria-invalid:border-danger;
   }
 
   .input-label {
@@ -64,30 +28,6 @@
   }
 
   .chip,
-  .chip-selected {
-    @apply inline-flex items-center rounded border px-3 py-1 font-label text-label-sm uppercase transition-colors;
-  }
-
-  .chip {
-    @apply border-bronze/35 bg-input text-on-surface-variant hover:text-champagne;
-  }
-
-  .chip-selected {
-    @apply border-gold bg-gold text-canvas hover:bg-champagne;
-  }
-
-  .section-heading {
-    @apply flex flex-col gap-1;
-  }
-
-  .section-description {
-    @apply max-w-2xl font-sans text-body-lg text-on-surface-variant;
-  }
-
-  .text-center .section-description {
-    @apply mx-auto;
-  }
-
   .caption {
     @apply font-label text-label-sm text-outline uppercase;
   }
@@ -104,36 +44,8 @@
     @apply font-serif text-headline-sm text-on-surface;
   }
 
-  .card-interactive {
-    @apply flex h-full flex-col gap-2 transition-colors hover:bg-pearl-dim;
-  }
-
-  .inset-box {
-    @apply flex flex-col rounded-sm bg-pearl-dim p-2;
-  }
-
-  .text-link {
-    @apply inline-flex items-center gap-2 font-label text-label-md text-gold hover:underline;
-  }
-
-  .icon-box {
-    @apply mb-1 flex size-10 items-center justify-center rounded bg-pearl-dim text-gold;
-  }
-
-  .icon-box-solid {
-    @apply flex size-10 shrink-0 items-center justify-center rounded bg-gold text-canvas;
-  }
-
   .badge {
     @apply rounded-sm bg-surface-hover px-1.5 py-0.5 font-label text-label-sm text-on-surface uppercase;
-  }
-
-  .site-header {
-    @apply fixed inset-x-0 top-0 z-50 border-b border-border-gold bg-canvas/90 shadow-level-2 backdrop-blur-xl;
-  }
-
-  .wordmark {
-    @apply flex h-10 shrink-0 items-center rounded border border-gold/40 px-2 font-serif text-headline-sm text-gold;
   }
 
   .brand-logo {
@@ -142,120 +54,6 @@
 
   .footer-heading {
     @apply mb-4 block font-label text-label-sm uppercase;
-  }
-
-  /* Peek carousel: the active slide is centred and its neighbours show at the edges. */
-  .carousel {
-    /* Mobile: one full-width slide with overlaid arrows; peek layout from sm up. */
-    --carousel-slide: 100%;
-    --carousel-gap: 1rem;
-    /* Expressive ease-out: quick start, long soft settle. */
-    --carousel-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --carousel-duration: 700ms;
-    @apply flex w-full max-w-5xl flex-col gap-4 sm:[--carousel-gap:1.5rem] sm:[--carousel-slide:62%];
-  }
-
-  .carousel-viewport {
-    @apply min-w-0 flex-1 touch-pan-y overflow-hidden py-4 select-none;
-  }
-
-  .carousel-track {
-    display: flex;
-    gap: var(--carousel-gap);
-    transform: translate3d(
-      calc(
-        (100% - var(--carousel-slide)) / 2 - var(--carousel-index) *
-          (var(--carousel-slide) + var(--carousel-gap)) + var(--carousel-drag, 0px)
-      ),
-      0,
-      0
-    );
-    transition: transform var(--carousel-duration) var(--carousel-ease);
-    will-change: transform;
-    @apply cursor-grab;
-  }
-
-  .carousel-track-dragging {
-    @apply cursor-grabbing transition-none;
-  }
-
-  /* Reduced motion: keep a short, subtle glide instead of an abrupt jump. */
-  @media (prefers-reduced-motion: reduce) {
-    .carousel {
-      --carousel-duration: 250ms;
-      --carousel-ease: ease-out;
-    }
-  }
-
-  .carousel-slide {
-    flex: 0 0 var(--carousel-slide);
-    @apply aspect-[4/3] scale-90 overflow-hidden rounded-lg opacity-50;
-    transition:
-      transform var(--carousel-duration) var(--carousel-ease),
-      opacity var(--carousel-duration) var(--carousel-ease),
-      box-shadow var(--carousel-duration) var(--carousel-ease);
-  }
-
-  .carousel-slide-active {
-    @apply scale-100 opacity-100 shadow-level-2;
-  }
-
-  .carousel-image {
-    @apply pointer-events-none size-full object-cover;
-  }
-
-  .carousel-stage {
-    @apply relative flex items-center sm:gap-4;
-  }
-
-  .carousel-dots {
-    @apply flex items-center justify-center gap-2;
-  }
-
-  /* Redel-style arrow: rounded rectangle tab, original colours; on mobile pinned to the window edges, washed out when disabled. */
-  .carousel-arrow {
-    @apply absolute top-1/2 z-10 -translate-y-1/2 first:left-[calc(50%-50vw)] last:right-[calc(50%-50vw)] sm:static sm:translate-y-0 flex h-12 w-14 shrink-0 items-center justify-center rounded-xl bg-secondary-container text-on-secondary-container shadow-level-2 transition-all duration-200 ease-out enabled:hover:bg-primary-container enabled:hover:text-on-primary enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none motion-reduce:transition-none;
-  }
-
-  .carousel-dot,
-  .carousel-dot-active {
-    @apply h-2 rounded-full transition-all duration-300 ease-out motion-reduce:transition-none;
-  }
-
-  .carousel-dot {
-    @apply w-2 bg-primary-container opacity-30 hover:opacity-60;
-  }
-
-  .carousel-dot-active {
-    @apply w-6 bg-primary-container;
-  }
-
-  .brand-name {
-    @apply font-label text-label-md text-gold uppercase;
-  }
-
-  .nav-link {
-    @apply px-2 py-1 font-label text-label-md text-on-surface uppercase transition-colors hover:text-gold md:text-label-lg;
-  }
-
-  .skip-link {
-    @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-canvas;
-  }
-
-  .menu-toggle {
-    @apply flex size-10 items-center justify-center rounded border border-gold/40 text-champagne;
-  }
-
-  .mobile-nav {
-    @apply mx-auto flex max-w-7xl flex-col gap-1 border-t border-border-gold px-margin-mobile py-4;
-  }
-
-  .mobile-nav-link {
-    @apply rounded px-2 py-3 font-label text-label-lg text-on-surface uppercase hover:bg-surface-hover;
-  }
-
-  .list-item-check {
-    @apply flex items-start gap-1.5 font-sans text-body-sm text-on-surface-variant;
   }
 
   .field {
@@ -267,7 +65,7 @@
   }
 
   .input-icon {
-    @apply pointer-events-none absolute left-3 text-gold;
+    @apply pointer-events-none absolute left-4 text-navy;
   }
 
   .form-row {
@@ -282,32 +80,8 @@
     @apply font-sans text-body-sm text-success;
   }
 
-  .form-success {
-    @apply flex items-start gap-3 rounded border border-border-gold bg-surface-hover p-4;
-  }
-
-  .checkbox-row {
-    @apply flex cursor-pointer items-start gap-2 font-sans text-body-sm text-on-surface-variant select-none;
-  }
-
-  .checkbox {
-    @apply mt-0.5 size-4 shrink-0 cursor-pointer rounded-sm accent-gold;
-  }
-
   .whatsapp-fab {
     @apply fixed right-4 bottom-4 z-40 flex size-14 cursor-pointer items-center justify-center rounded-full bg-whatsapp text-on-whatsapp shadow-level-2 transition-colors hover:bg-whatsapp-hover md:right-6 md:bottom-6;
-  }
-
-  .faq-item {
-    @apply rounded border border-border-gold bg-surface-bright px-4;
-  }
-
-  .faq-question {
-    @apply flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-serif text-headline-sm text-on-surface;
-  }
-
-  .faq-question::-webkit-details-marker {
-    display: none;
   }
 
   .faq-chevron {
@@ -351,5 +125,167 @@
 
   .icon-lg {
     font-size: 24px;
+  }
+
+  /* ---- Propuesta C: rounded, navy + light gray ---- */
+  .heading-hero {
+    @apply font-display text-hero-mobile text-balance text-navy md:text-hero;
+  }
+
+  .heading-display {
+    @apply font-display text-display-md-mobile text-balance text-navy md:text-display-md;
+  }
+
+  .heading-lead {
+    @apply mx-auto max-w-3xl font-display text-body-lg text-navy;
+  }
+
+  /* Highlighter band behind the bottom ~45% of the word. */
+  .marker,
+  .marker-whatsapp {
+    padding-inline: 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .marker {
+    background-image: linear-gradient(transparent 55%, var(--color-marker) 55%);
+  }
+
+  .marker-whatsapp {
+    background-image: linear-gradient(transparent 55%, var(--color-marker-whatsapp) 55%);
+  }
+
+  .pill-inline {
+    @apply inline-block rounded-full bg-navy px-3 py-0.5 font-semibold text-on-navy;
+  }
+
+  .pill-sky {
+    @apply inline-flex w-fit items-center rounded-full bg-sky px-3 py-1 font-display text-body-sm font-semibold text-navy;
+  }
+
+  .chip-check {
+    @apply inline-flex items-center gap-1 rounded-full bg-sky px-3 py-1 font-display text-body-sm text-navy;
+  }
+
+  .site-header {
+    @apply fixed inset-x-0 top-3 z-50 px-margin-mobile md:top-4;
+  }
+
+  .header-pill {
+    @apply mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full bg-card/95 pr-2 pl-5 shadow-level-2 backdrop-blur-xl;
+  }
+
+  .nav-link {
+    @apply rounded-full px-3 py-2 font-display text-body-md font-medium text-navy transition-colors hover:bg-sky;
+  }
+
+  .menu-toggle {
+    @apply flex size-12 cursor-pointer items-center justify-center rounded-full bg-navy text-on-navy;
+  }
+
+  .mobile-nav {
+    @apply mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-card bg-card p-4 shadow-level-2;
+  }
+
+  .mobile-nav-link {
+    @apply rounded-full px-4 py-3 font-display text-body-lg font-medium text-navy hover:bg-sky;
+  }
+
+  .btn-navy,
+  .btn-whatsapp {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-display text-body-md font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-70;
+  }
+
+  .btn-navy {
+    @apply bg-navy text-on-navy hover:bg-navy-row;
+  }
+
+  .btn-whatsapp {
+    @apply bg-whatsapp text-on-whatsapp hover:bg-whatsapp-hover;
+  }
+
+  .card-c {
+    @apply flex flex-col gap-3 rounded-card bg-card p-6 md:p-8;
+  }
+
+  .badge-c {
+    @apply mb-2 flex size-12 items-center justify-center rounded-badge bg-navy font-display text-headline-sm font-extrabold text-on-navy;
+  }
+
+  .card-title-c {
+    @apply font-display text-headline-sm font-bold text-navy;
+  }
+
+  .body-c {
+    @apply font-display text-body-md text-navy;
+  }
+
+  .panel-navy {
+    @apply rounded-panel bg-navy p-8 text-on-navy md:p-12;
+  }
+
+  .callout-sky {
+    @apply flex flex-col gap-2 rounded-card bg-sky p-6 text-navy;
+  }
+
+  .row-dark {
+    @apply flex items-center gap-3 rounded-badge bg-navy-row p-3 text-on-navy transition-colors hover:bg-accent/40;
+  }
+
+  .bento {
+    @apply grid gap-4 sm:grid-cols-2 md:auto-rows-fr md:grid-cols-3;
+  }
+
+  .bento-tile {
+    @apply relative aspect-4/3 overflow-hidden rounded-card bg-card md:aspect-square;
+  }
+
+  .bento-tile-lg {
+    @apply sm:col-span-2 md:row-span-2 md:aspect-auto;
+  }
+
+  .bento-image {
+    @apply size-full object-cover;
+  }
+
+  .bento-caption {
+    @apply absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-full bg-navy/90 py-1.5 pr-1.5 pl-4 font-display text-body-sm text-on-navy;
+  }
+
+  .bento-piece {
+    @apply shrink-0 rounded-full bg-sky px-3 py-0.5 font-semibold text-navy;
+  }
+
+  .input-field {
+    @apply h-12 w-full rounded-full border border-navy/20 bg-field px-5 font-display text-body-md text-navy transition-colors placeholder:text-navy/60;
+    @apply focus:border-navy focus:shadow-focus-gold focus:outline-none aria-invalid:border-danger;
+  }
+
+  .input-area {
+    @apply h-auto rounded-card py-3;
+  }
+
+  .faq-item {
+    @apply rounded-card bg-card px-6;
+  }
+
+  .faq-question {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-body-lg font-semibold text-navy;
+  }
+
+  .footer-heading-c {
+    @apply mb-4 font-display text-body-md font-bold;
+  }
+
+  .footer-c {
+    @apply rounded-panel bg-navy p-8 text-on-navy md:p-12;
+  }
+
+  /* Navy surfaces need a light focus ring. */
+  .panel-navy :focus-visible,
+  .footer-c :focus-visible {
+    outline-color: var(--color-on-navy);
+    box-shadow: none;
   }
 }

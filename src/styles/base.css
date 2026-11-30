@@ -2,13 +2,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
     background-color: var(--color-canvas);
     color: var(--color-on-surface);
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -41,8 +41,7 @@
       animation-iteration-count: 1 !important;
     }
 
-    /* The carousel keeps its own short glide (see components.css). */
-    *:not(.carousel-track, .carousel-slide),
+    *,
     *::before,
     *::after {
       transition-duration: 0.01ms !important;

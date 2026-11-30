@@ -21,7 +21,7 @@ export function Textarea({
         required={required}
         aria-invalid={Boolean(error)}
         aria-describedby={getDescribedBy(id, { hint, error })}
-        className="input-field resize-y"
+        className="input-field input-area resize-y"
         {...props}
       />
     </FieldShell>
