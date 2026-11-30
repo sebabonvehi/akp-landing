@@ -28,6 +28,7 @@ export const SATURDAY_HOURS = 'Sáb · 08:00–13:00 (ARG)';
 
 export const CONTACT_HEADING = {
   title: 'Consulte su caso por email o WhatsApp',
+  highlight: 'WhatsApp',
   description:
     'Complete los datos de su caso. El equipo técnico del laboratorio los revisa antes de responderle con una valoración y un presupuesto.',
 };

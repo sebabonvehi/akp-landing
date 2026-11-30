@@ -9,7 +9,7 @@ export const NAV_LINKS = [
   { id: 'contact', label: 'Contacto', href: '#contacto' },
 ];
 
-// Buttons render uppercase via CSS, so the label shows as "SOLICITAR PRECIOS".
+// Header CTA label (shown as-is; buttons are no longer uppercased).
 export const HEADER_CTA = {
   label: 'Solicitar precios',
   href: '#contacto',

@@ -1,13 +1,19 @@
 export const SERVICES_HEADING = {
   title: 'Materiales y servicios',
-  description:
-    'Nuestro laboratorio dental cuenta con un sistema CAD/CAM de última generación, que nos permite ofrecer una amplia variedad de materiales y servicios para la fabricación de restauraciones dentales de alta calidad. Trabajamos con materiales cerámicos, polímeros y resinas, adaptándonos a las necesidades de cada paciente y profesional.',
+  highlight: 'servicios',
+  // The description renders as: before + <pill> + after.
+  description: {
+    before: 'Nuestro laboratorio dental cuenta con un sistema ',
+    pill: 'CAD/CAM de última generación',
+    after:
+      ', que nos permite ofrecer una amplia variedad de materiales y servicios para la fabricación de restauraciones dentales de alta calidad. Trabajamos con materiales cerámicos, polímeros y resinas, adaptándonos a las necesidades de cada paciente y profesional.',
+  },
 };
 
 export const SERVICES = [
   {
     id: 'zirconia',
-    icon: 'diamond',
+    badge: 'Zr',
     name: 'Zirconio',
     description:
       'Material cerámico de alta resistencia a la fractura, fresado a partir de discos presinterizados y sinterizado en horno. Puede trabajarse monolítico o con estratificación cerámica.',
@@ -15,7 +21,7 @@ export const SERVICES = [
   },
   {
     id: 'lithium-disilicate',
-    icon: 'auto_awesome',
+    badge: 'Di',
     name: 'Disilicato de litio',
     description:
       'Vitrocerámica con muy buena translucidez y resistencia, adecuada cuando la estética es prioritaria. Permite cementado adhesivo.',
@@ -23,7 +29,7 @@ export const SERVICES = [
   },
   {
     id: 'pmma',
-    icon: 'layers',
+    badge: 'Pm',
     name: 'PMMA',
     description: 'Polímero acrílico fresado de forma digital, liviano y fácil de ajustar en boca.',
     indications: [
@@ -35,7 +41,7 @@ export const SERVICES = [
   },
   {
     id: 'splints',
-    icon: 'shield',
+    badge: 'Pl',
     name: 'Placas miorrelajantes',
     description:
       'Férulas oclusales diseñadas digitalmente a partir del escaneo o modelo, impresas o fresadas en material rígido.',
@@ -47,7 +53,7 @@ export const SERVICES = [
   },
   {
     id: '3d-printing',
-    icon: 'view_in_ar',
+    badge: '3D',
     name: 'Impresiones 3D',
     description: 'Fabricación aditiva en resinas a partir de archivos digitales.',
     indications: [
@@ -60,7 +66,7 @@ export const SERVICES = [
   },
   {
     id: 'others',
-    icon: 'more_horiz',
+    badge: '+',
     name: 'Otros',
     description: 'Servicios complementarios de nuestro laboratorio dental.',
     indications: ['Realizamos vaciados', 'Escaneos de modelos analógicos'],

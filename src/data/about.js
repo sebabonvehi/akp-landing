@@ -11,8 +11,9 @@ export const ABOUT_PARAGRAPHS = [
     id: 'workflow',
     text: 'Recibimos escaneos (STL y PLY) o modelos analógicos desde cualquier lugar. Diseñamos cada caso de forma digital y lo fabricamos con materiales de uso odontológico, cuidando el ajuste, la anatomía y la estética de cada pieza.',
   },
-  {
-    id: 'approach',
-    text: 'Creemos que un buen resultado empieza antes del fresado. Por eso revisamos cada caso junto al profesional, consultamos lo que haga falta y acordamos los detalles antes de avanzar.',
-  },
 ];
+
+export const ABOUT_CALLOUT = {
+  lead: 'Creemos que un buen resultado empieza antes del fresado.',
+  text: 'Por eso revisamos cada caso junto al profesional, consultamos lo que haga falta y acordamos los detalles antes de avanzar.',
+};
