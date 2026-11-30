@@ -258,7 +258,7 @@
   }
 
   .input-field {
-    @apply h-12 w-full rounded-full border border-navy/20 bg-field px-5 font-display text-body-md text-navy transition-colors placeholder:text-navy/60;
+    @apply h-12 w-full rounded-full border border-navy/20 bg-field px-5 font-display text-body-md text-navy transition-colors placeholder:text-navy/70;
     @apply focus:border-navy focus:shadow-focus-gold focus:outline-none aria-invalid:border-danger;
   }
 
