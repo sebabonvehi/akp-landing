@@ -1,27 +1,25 @@
-import { SectionHeading } from '../components/SectionHeading.jsx';
-import { ABOUT_HEADING, ABOUT_PARAGRAPHS } from '../data/about.js';
+import { ABOUT_CALLOUT, ABOUT_HEADING, ABOUT_PARAGRAPHS } from '../data/about.js';
 
 export function AboutSection() {
   return (
-    <section id="nosotros" aria-labelledby="about-title" className="section bg-surface">
-      <div className="container-page flex flex-col items-center gap-8 text-center">
-        <SectionHeading id="about-title" align="center" {...ABOUT_HEADING} />
+    <section id="nosotros" aria-labelledby="about-title" className="section">
+      <div className="container-page">
+        <div className="panel-navy grid gap-8 md:grid-cols-12">
+          <h2 id="about-title" className="heading-display text-on-navy md:col-span-4">
+            {ABOUT_HEADING.title}
+          </h2>
 
-        <div className="flex max-w-3xl flex-col gap-4">
-          {ABOUT_PARAGRAPHS.map((paragraph) => (
-            <div key={paragraph.id} className="flex flex-col items-center gap-2">
-              <p className={paragraph.items ? 'card-title' : 'section-description text-justify'}>
+          <div className="flex flex-col gap-4 md:col-span-8">
+            {ABOUT_PARAGRAPHS.map((paragraph) => (
+              <p key={paragraph.id} className="font-display text-body-lg">
                 {paragraph.text}
               </p>
-              {paragraph.items && (
-                <ul className="section-description list-inside list-disc">
-                  {paragraph.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              )}
+            ))}
+            <div className="callout-sky">
+              <p className="font-display text-headline-sm font-bold">{ABOUT_CALLOUT.lead}</p>
+              <p className="body-c">{ABOUT_CALLOUT.text}</p>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

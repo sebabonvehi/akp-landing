@@ -1,6 +1,6 @@
 import { Icon } from '../components/Icon.jsx';
 import { InstagramIcon } from '../components/InstagramIcon.jsx';
-import { BRAND_MARK_WHITE } from '../data/brand.js';
+import { BRAND_MARK_WHITE, BRAND_NAME } from '../data/brand.js';
 import {
   FOOTER_CONTACT,
   FOOTER_HOURS,
@@ -25,33 +25,33 @@ const CONTACT_ITEMS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-inverse-primary text-inverse-surface">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-3 lg:gap-gutter">
+    <footer className="container-page pb-6">
+      <div className="footer-c grid gap-10 sm:grid-cols-3 lg:gap-gutter">
         <div className="flex flex-col items-start gap-4">
           <img
             src={BRAND_MARK_WHITE}
-            alt="AKP Laboratorio Dental Digital"
+            alt={BRAND_NAME}
             width={1433}
             height={376}
             className="brand-logo h-12 w-auto"
             loading="lazy"
           />
-          <p className="max-w-xs font-sans text-body-sm opacity-80">{FOOTER_TAGLINE}</p>
+          <p className="max-w-xs font-display text-body-sm">{FOOTER_TAGLINE}</p>
         </div>
 
         <div>
-          <h3 className="footer-heading">{FOOTER_CONTACT.title}</h3>
+          <h3 className="footer-heading-c">{FOOTER_CONTACT.title}</h3>
           <ul className="flex flex-col gap-3">
             {CONTACT_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={item.href}
                   aria-label={item.label}
-                  className="flex items-center gap-2 font-sans text-body-sm hover:text-primary"
+                  className="flex items-center gap-2 font-display text-body-sm hover:text-sky"
                   {...externalLinkProps(item.href)}
                 >
                   {item.isInstagram ? (
-                    <InstagramIcon className="h-4 w-4 shrink-0" />
+                    <InstagramIcon className="size-4 shrink-0" />
                   ) : (
                     <Icon name={item.icon} size="sm" />
                   )}
@@ -63,19 +63,17 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="footer-heading">{FOOTER_HOURS.title}</h3>
-          <ul className="mb-4 flex flex-col gap-1">
+          <h3 className="footer-heading-c">{FOOTER_HOURS.title}</h3>
+          <ul className="flex flex-col gap-1">
             {FOOTER_HOURS.lines.map((line) => (
-              <li key={line} className="font-sans text-body-sm">
+              <li key={line} className="font-display text-body-sm">
                 {line}
               </li>
             ))}
           </ul>
         </div>
-      </div>
 
-      <div className="border-t border-outline">
-        <p className="container-page py-4 text-center font-label text-label-sm sm:text-left">
+        <p className="border-t border-on-navy/20 pt-6 font-display text-body-sm sm:col-span-3">
           © {CURRENT_YEAR} {FOOTER_LEGAL}
         </p>
       </div>

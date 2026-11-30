@@ -11,7 +11,7 @@ export function App() {
   return (
     <>
       <SiteHeader />
-      <main id="content" tabIndex={-1} className="pt-16 focus:outline-none md:pt-20">
+      <main id="content" tabIndex={-1} className="pt-24 focus:outline-none md:pt-28">
         <ServicesSection />
         <AboutSection />
         <GallerySection />

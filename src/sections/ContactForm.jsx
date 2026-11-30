@@ -54,8 +54,8 @@ export function ContactForm() {
       <Input required {...fieldProps('subject')} />
       <Textarea required {...fieldProps('message')} />
 
-      <p className="body-sm flex items-start gap-2">
-        <Icon name="drive_folder_upload" size="sm" className="mt-0.5 text-gold" />
+      <p className="body-c flex items-start gap-2">
+        <Icon name="drive_folder_upload" size="sm" className="mt-0.5 text-navy" />
         <span>
           {FORM_COPY.attachments}{' '}
           <a
@@ -74,12 +74,12 @@ export function ContactForm() {
           <Button type="submit" icon="mail" disabled={isSending} aria-busy={isSending}>
             {FORM_COPY.submitEmail}
           </Button>
-          <Button variant="secondary" icon="chat" onClick={() => form.send(SEND_CHANNEL.whatsapp)}>
+          <Button variant="whatsapp" icon="chat" onClick={() => form.send(SEND_CHANNEL.whatsapp)}>
             {FORM_COPY.submitWhatsApp}
           </Button>
         </div>
         <p className="caption flex items-center gap-1.5">
-          <Icon name="verified_user" size="sm" className="text-champagne" />
+          <Icon name="verified_user" size="sm" className="text-navy" />
           {FORM_COPY.privacy}
         </p>
       </div>

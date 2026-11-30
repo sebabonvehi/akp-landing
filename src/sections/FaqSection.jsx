@@ -4,18 +4,18 @@ import { FAQ_HEADING, FAQ_ITEMS } from '../data/faq.js';
 
 export function FaqSection() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section bg-canvas">
-      <div className="container-page flex max-w-4xl flex-col gap-6">
-        <SectionHeading id="faq-title" align="center" {...FAQ_HEADING} />
+    <section id="faq" aria-labelledby="faq-title" className="section">
+      <div className="container-page flex max-w-4xl flex-col gap-10">
+        <SectionHeading id="faq-title" {...FAQ_HEADING} />
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           {FAQ_ITEMS.map((item) => (
             <details key={item.id} className="faq-item group">
               <summary className="faq-question">
                 <span>{item.question}</span>
                 <Icon name="expand_more" className="faq-chevron" />
               </summary>
-              <p className="body-sm pb-4">{item.answer}</p>
+              <p className="body-c pb-5">{item.answer}</p>
             </details>
           ))}
         </div>

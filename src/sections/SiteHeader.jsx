@@ -11,19 +11,19 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="header-pill">
         <a href="#content" className="flex min-w-0 items-center gap-3">
           <img
             src={BRAND_LOGO}
             alt={BRAND_NAME}
             width={759}
             height={201}
-            className="brand-logo h-10 md:h-14"
+            className="brand-logo h-9 md:h-11"
           />
           <span className="sr-only">{BRAND_TAGLINE}</span>
         </a>
 
-        <nav aria-label={NAV_LABEL} className="hidden items-center gap-2 md:flex">
+        <nav aria-label={NAV_LABEL} className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
             <a key={link.id} href={link.href} className="nav-link">
               {link.label}
