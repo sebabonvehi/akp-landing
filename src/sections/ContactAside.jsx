@@ -30,7 +30,7 @@ export function ContactAside() {
         ))}
       </ul>
 
-      <div className="flex flex-col gap-1 pt-2">
+      <div className="mt-auto flex flex-col gap-1 pt-2">
         <p className="font-display text-body-md font-semibold">{CONTACT_CHANNELS.hoursLabel}</p>
         <p className="flex items-center gap-2 font-display text-body-sm">
           <Icon name="schedule" size="sm" />

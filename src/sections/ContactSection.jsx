@@ -9,7 +9,7 @@ export function ContactSection() {
       <div className="container-page flex flex-col gap-10">
         <SectionHeading id="contact-title" marker="whatsapp" {...CONTACT_HEADING} />
 
-        <div className="grid items-start gap-6 lg:grid-cols-12">
+        <div className="grid gap-6 lg:grid-cols-12">
           <div className="card-c lg:col-span-8">
             <ContactForm />
           </div>
