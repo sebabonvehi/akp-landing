@@ -31,7 +31,7 @@ secciones.
 
 ## Orden de la página
 
-`SiteHeader` → `ServicesSection` → `AboutSection` →
+`SiteHeader` (pill flotante) → `ServicesSection` → `AboutSection` → `GallerySection` (bento) →
 `ContactSection` (`ContactForm` + `ContactAside`) → `FaqSection` → `SiteFooter`.
 
 La navegación es por anclas (`#contacto`, etc.) definidas en `data/navigation.js`.
@@ -66,13 +66,15 @@ ContactForm ──(values, handlers)── useContactForm
   `theme.css` (`@theme`: colores, tipografía, radios, espaciado, sombras), `base.css`
   (fondo, focus-visible, reduced motion) y `components.css` (clases semánticas como
   `.btn-primary`, `.input-field`, `.card`, `.section`, `.container-page`).
-- `DESIGN.md` es la fuente de los tokens y es de solo lectura; `theme.css` es su traducción.
+- `DESIGN.md` es la fuente de los tokens; su sección "Propuesta C" documenta el diseño vigente
+  (Plus Jakarta Sans, navy + gris claro, radios redondeados). `theme.css` es su traducción.
 - En JSX solo clases semánticas y utilidades basadas en tokens; nada de hex ni valores
   arbitrarios.
 
 ## Recursos externos
 
-- Fuentes de Google (EB Garamond, Geist, Hanken Grotesk) cargadas en `index.html`.
+- Fuentes de Google cargadas en `index.html`: Plus Jakarta Sans (tipografía principal de la
+  Propuesta C) y, por compatibilidad, EB Garamond, Geist y Hanken Grotesk.
 - Íconos: Material Symbols Outlined vía `Icon` (`<span>` con ligadura). La URL de
   `index.html` pide un subconjunto con `icon_names=…`: **un ícono nuevo debe agregarse a esa
   lista** o se verá el nombre en texto.

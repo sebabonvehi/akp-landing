@@ -249,3 +249,39 @@ Dental CAD software, precision titanium abutment milling, and diamond-bur micro-
 
 ### Checkboxes & Radios
 - Square 16px frames with 2px corner radius. Unchecked: `#00263A` frame with `#1D4A63` border. Checked: `#4FA8DB` fill with deep petróleo checkmark glyph.
+## Propuesta C — Rounded navy (implemented)
+
+The live landing follows "Propuesta C" (pages 9–12 of `AKP — 3 propuestas de rediseño.pdf`). Where it conflicts with the sections above, this section wins. Tokens live in `src/styles/theme.css`; semantic classes in `src/styles/components.css`.
+
+### Typography
+- **Display & UI:** Plus Jakarta Sans (400–800), token `--font-display`, with a metric-adjusted Arial fallback.
+- **Hero (h1):** `hero` 56/60px desktop, `hero-mobile` 36/40px, weight 800, letter-spacing -0.03em.
+- **Section titles (h2):** `display-md` 40/46px desktop, 30/36px mobile, weight 800.
+- Buttons and nav use sentence case (no uppercase).
+
+### Color
+| Token | Value | Use |
+| --- | --- | --- |
+| `navy` | `#00263A` | Primary text, panels, buttons, footer |
+| `on-navy` | `#E6EEF2` | Text on navy |
+| `navy-row` | `#0A3A55` | Rows inside navy panels |
+| `sky` | `#B9D9EB` | Page background, chips, callouts |
+| `card` | `#E7E7E5` | Light gray cards, header pill, FAQ items |
+| `field` | `#F4F4F2` | Form inputs on gray cards |
+| `accent` | `#0085CA` | Hover tint on navy rows |
+| `marker` | `#7FC0E6` | Highlighter band behind a key word (blue) |
+| `marker-whatsapp` | `#25D366` | Highlighter band behind "WhatsApp" |
+| `on-whatsapp` | `#00263A` | Text on WhatsApp green (white fails WCAG AA) |
+
+### Shape
+- Radii: `badge` 0.875rem (material badges, dark rows), `card` 1.5rem (cards, textarea, bento tiles), `panel` 2rem (navy panels, footer). Pills (`rounded-full`) for header, nav links, buttons, inputs, chips and captions.
+
+### Components
+- **Header:** floating light-gray pill, fixed near the top; navy CTA pill.
+- **Headings:** centered; one word gets a highlighter band (`.marker` / `.marker-whatsapp`) on its lower ~45%.
+- **Service cards:** gray `card-c` with a navy two-letter material badge (Zr, Di, Pm, Pl, 3D, +), bold title, body and sky check chips.
+- **Nosotros:** navy rounded panel, title left, copy right, sky callout for the key sentence.
+- **Casos:** bento grid — one large tile (2×2) plus five square tiles; each with a navy pill caption and a sky "Pieza N" pill. Single column on mobile.
+- **Contact:** form in a gray card with pill inputs, navy "email" and green "WhatsApp" buttons; navy aside with a sky "Contacto" pill, dark link rows and opening hours.
+- **FAQ:** rounded gray `details`. **Footer:** rounded navy panel, three columns plus copyright.
+- Focus rings switch to `on-navy` inside navy surfaces.
