@@ -25,7 +25,7 @@ export function GallerySection() {
                 />
                 <figcaption className="bento-caption">
                   <span className="truncate">{photo.caption}</span>
-                  <span className="bento-piece">{photo.piece}</span>
+                  {photo.piece && <span className="bento-piece">{photo.piece}</span>}
                 </figcaption>
               </figure>
             </li>

@@ -11,7 +11,7 @@ export const NAV_LINKS = [
 
 // Header CTA label (shown as-is; buttons are no longer uppercased).
 export const HEADER_CTA = {
-  label: 'Solicitar precios',
+  label: 'Enviar caso',
   href: '#contacto',
   icon: 'cloud_upload',
 };
