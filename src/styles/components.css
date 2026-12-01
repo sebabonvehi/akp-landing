@@ -233,16 +233,40 @@
     @apply flex items-center gap-3 rounded-badge bg-navy-row p-3 text-on-navy transition-colors hover:bg-accent/40;
   }
 
+  /* Desktop uses 6 tracks: small tiles span 2 (three per row), the large tile 4×2. */
   .bento {
-    @apply grid gap-4 sm:grid-cols-2 md:grid-cols-3;
+    @apply grid gap-4 sm:grid-cols-2 md:grid-cols-6;
   }
 
   .bento-tile {
-    @apply relative aspect-4/3 overflow-hidden rounded-card bg-card md:aspect-square;
+    @apply relative aspect-4/3 overflow-hidden rounded-card bg-card md:col-span-2 md:aspect-square;
   }
 
   .bento-tile-lg {
-    @apply sm:col-span-2 md:row-span-2 md:aspect-auto;
+    @apply sm:col-span-2 md:col-span-4 md:row-span-2 md:aspect-auto;
+  }
+
+  /* Tiles that stretch so a partial last row never leaves a hole (see lib/bentoLayout.js). */
+  .bento-tile-fill-sm {
+    @apply sm:max-md:col-span-2 sm:max-md:aspect-8/3;
+  }
+
+  /* Half-row tile: same height as a square tile, two per row. */
+  .bento-tile-half-md {
+    @apply md:col-span-3 md:aspect-3/2;
+  }
+
+  /* Last resort when a single tile is left with nothing to pair with. */
+  .bento-tile-full-md {
+    @apply md:col-span-6 md:aspect-3/1;
+  }
+
+  .gallery-tabs {
+    @apply flex w-fit gap-1 self-center rounded-full bg-card p-1;
+  }
+
+  .gallery-tab {
+    @apply cursor-pointer rounded-full px-4 py-2 font-display text-body-sm font-semibold text-navy transition-colors hover:bg-sky aria-selected:bg-navy aria-selected:text-on-navy;
   }
 
   .bento-image {

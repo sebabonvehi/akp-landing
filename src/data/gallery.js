@@ -1,5 +1,7 @@
 // Photos live in src/assets/gallery/. Add an entry per file (name must match exactly);
-// entries whose file is missing are skipped. The first photo fills the large bento tile.
+// entries whose file is missing are skipped. The first photo of each tab fills the large tile.
+// `stage`: 'lab' (piece on the bench, default) or 'mouth' (installed in the patient).
+// Tabs only appear once both stages have at least one photo.
 const FILES = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
   import: 'default',
@@ -37,7 +39,19 @@ const GALLERY_ITEMS = [
   },
 ];
 
+export const GALLERY_TABS = [
+  { id: 'lab', label: 'En laboratorio' },
+  { id: 'mouth', label: 'En boca' },
+];
+
+// Initial photos shown per tab, and how many more each "ver más" click reveals.
+// Multiples of 3 keep the desktop grid closed.
+export const GALLERY_PAGE = { initial: 6, step: 3 };
+
+export const GALLERY_MORE_LABEL = 'Ver más casos';
+
 export const GALLERY_PHOTOS = GALLERY_ITEMS.map((item) => ({
+  stage: 'lab',
   ...item,
   src: FILES[`../assets/gallery/${item.file}`],
 })).filter((item) => item.src);
