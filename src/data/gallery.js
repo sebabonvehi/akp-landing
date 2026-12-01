@@ -12,13 +12,13 @@ export const GALLERY_HEADING = {
 };
 
 const GALLERY_ITEMS = [
-  { file: 'case-1.jpg', alt: 'Caso 1 del laboratorio', caption: 'Caso 1', piece: 'Pieza 1' },
+  { file: 'case-1.jpg', alt: 'Corona de Zirconio', caption: 'Corona de Zirconio', piece: 'Pieza 15' },
   { file: 'case-2.jpg', alt: 'Placa miorrelajante', caption: 'Placa miorrelajante' },
   {
     file: 'case-3.jpg',
     alt: 'Incrustación de Zirconio',
     caption: 'Incrustación de Zirconio',
-    piece: 'Pieza 3',
+    piece: 'Pieza 37',
   },
   {
     file: 'case-4.jpg',
@@ -29,13 +29,19 @@ const GALLERY_ITEMS = [
     file: 'case-5.jpg',
     alt: 'Corona de Zirconio',
     caption: 'Corona de Zirconio',
-    piece: 'Pieza 5',
+    piece: 'Pieza 25',
   },
   {
     file: 'case-6.jpg',
     alt: 'Arañita provisoria',
     caption: 'Arañita provisoria',
-    piece: 'Pieza 6',
+    piece: 'Pieza 21',
+  },
+  {
+    file: 'case-7.jpg',
+    alt: 'Arañita provisoria',
+    caption: 'Arañita provisoria',
+    piece: 'Pieza 21',
   },
 ];
 
