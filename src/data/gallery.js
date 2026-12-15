@@ -45,6 +45,25 @@ const GALLERY_ITEMS = [
     caption: 'Arañita provisoria',
     piece: 'Pieza 21',
   },
+  {
+    file: 'case-8.jpg',
+    alt: 'Protesis Provisoria Superior',
+    caption: 'Protesis Provisoria Superior',
+    pair: 'case-9.jpg',
+    pairAlt: 'Protesis Provisoria Superior, vista 2',
+    caption: 'Protesis Provisoria Superior'
+  },
+  {
+    file: 'case-10.jpg',
+    alt: 'Mock up (Prueba)',
+    caption: 'Mock up (Prueba)',
+  },
+  {
+    file: 'case-11.jpg',
+    alt: 'Coronas PMMA',
+    caption: 'Coronas PMMA',
+    piece: 'Pieza 21 y 22'
+  }
 ];
 
 export const GALLERY_TABS = [
