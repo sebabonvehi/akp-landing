@@ -3,6 +3,7 @@ import { Button } from '../components/Button.jsx';
 import { SectionHeading } from '../components/SectionHeading.jsx';
 import {
   GALLERY_HEADING,
+  GALLERY_LESS_LABEL,
   GALLERY_MORE_LABEL,
   GALLERY_PAGE,
   GALLERY_PHOTOS,
@@ -24,6 +25,14 @@ export function GallerySection() {
   function selectTab(id) {
     setActiveTab(id);
     setVisible(GALLERY_PAGE.initial);
+  }
+
+  function showLess() {
+    setVisible(GALLERY_PAGE.initial);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document
+      .getElementById('casos')
+      ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }
 
   return (
@@ -61,13 +70,32 @@ export function GallerySection() {
           {shown.map((photo, index) => (
             <li key={photo.file} className={bentoTileClass(index, shown.length)}>
               <figure className="size-full">
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="bento-image"
-                />
+                {photo.pairSrc ? (
+                  <div className="bento-split">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="bento-split-image"
+                    />
+                    <img
+                      src={photo.pairSrc}
+                      alt={photo.pairAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="bento-split-image"
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="bento-image"
+                  />
+                )}
                 <figcaption className="bento-caption">
                   <span className="truncate">{photo.caption}</span>
                   {photo.piece && <span className="bento-piece">{photo.piece}</span>}
@@ -77,7 +105,7 @@ export function GallerySection() {
           ))}
         </ul>
 
-        {shown.length < photos.length && (
+        {shown.length < photos.length ? (
           <Button
             icon="expand_more"
             className="self-center"
@@ -85,6 +113,12 @@ export function GallerySection() {
           >
             {GALLERY_MORE_LABEL}
           </Button>
+        ) : (
+          visible > GALLERY_PAGE.initial && (
+            <Button icon="expand_less" className="self-center" onClick={showLess}>
+              {GALLERY_LESS_LABEL}
+            </Button>
+          )
         )}
       </div>
     </section>

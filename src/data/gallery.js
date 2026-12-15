@@ -1,6 +1,7 @@
 // Photos live in src/assets/gallery/. Add an entry per file (name must match exactly);
 // entries whose file is missing are skipped. The first photo of each tab fills the large tile.
 // `stage`: 'lab' (piece on the bench, default) or 'mouth' (installed in the patient).
+// `pair` (+ `pairAlt`): optional second photo of the same piece, shown side by side in one tile.
 // Tabs only appear once both stages have at least one photo.
 const FILES = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
@@ -12,7 +13,12 @@ export const GALLERY_HEADING = {
 };
 
 const GALLERY_ITEMS = [
-  { file: 'case-1.jpg', alt: 'Corona de Zirconio', caption: 'Corona de Zirconio', piece: 'Pieza 15' },
+  {
+    file: 'case-1.jpg',
+    alt: 'Corona de Zirconio',
+    caption: 'Corona de Zirconio',
+    piece: 'Pieza 15',
+  },
   { file: 'case-2.jpg', alt: 'Placa miorrelajante', caption: 'Placa miorrelajante' },
   {
     file: 'case-3.jpg',
@@ -33,13 +39,9 @@ const GALLERY_ITEMS = [
   },
   {
     file: 'case-6.jpg',
-    alt: 'Arañita provisoria',
-    caption: 'Arañita provisoria',
-    piece: 'Pieza 21',
-  },
-  {
-    file: 'case-7.jpg',
-    alt: 'Arañita provisoria',
+    alt: 'Arañita provisoria, vista 1',
+    pair: 'case-7.jpg',
+    pairAlt: 'Arañita provisoria, vista 2',
     caption: 'Arañita provisoria',
     piece: 'Pieza 21',
   },
@@ -55,9 +57,11 @@ export const GALLERY_TABS = [
 export const GALLERY_PAGE = { initial: 6, step: 3 };
 
 export const GALLERY_MORE_LABEL = 'Ver más casos';
+export const GALLERY_LESS_LABEL = 'Ver menos casos';
 
 export const GALLERY_PHOTOS = GALLERY_ITEMS.map((item) => ({
   stage: 'lab',
   ...item,
   src: FILES[`../assets/gallery/${item.file}`],
+  pairSrc: item.pair && FILES[`../assets/gallery/${item.pair}`],
 })).filter((item) => item.src);

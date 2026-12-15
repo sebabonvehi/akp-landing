@@ -275,6 +275,15 @@
     @apply absolute inset-0 size-full object-cover;
   }
 
+  /* Two views of the same piece side by side in one tile. */
+  .bento-split {
+    @apply absolute inset-0 grid grid-cols-2 gap-0.5 bg-card;
+  }
+
+  .bento-split-image {
+    @apply size-full min-h-0 object-cover;
+  }
+
   .bento-caption {
     @apply absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-full bg-navy/90 py-1.5 pr-1.5 pl-4 font-display text-body-sm text-on-navy;
   }
